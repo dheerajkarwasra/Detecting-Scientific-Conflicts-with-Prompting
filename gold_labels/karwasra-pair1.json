@@ -1,0 +1,21 @@
+{
+  "pair_id": "karwasra-pair1",
+  "domain": "computer science (recommender systems)",
+  "paper_a": {
+    "title": "Neural Collaborative Filtering",
+    "authors": "Xiangnan He, Lizi Liao, Hanwang Zhang, Liqiang Nie, Xia Hu, Tat-Seng Chua",
+    "year": 2017,
+    "doi_or_url": "https://arxiv.org/abs/1708.05031"
+  },
+  "paper_b": {
+    "title": "Neural Collaborative Filtering vs. Matrix Factorization Revisited",
+    "authors": "Steffen Rendle, Walid Krichene, Li Zhang, John Anderson",
+    "year": 2020,
+    "doi_or_url": "https://arxiv.org/abs/2005.09683"
+  },
+  "conflicting_claim": "Replacing the linear dot product in matrix factorization with a learned neural MLP similarity (NCF / NeuMF) improves top-K recommendation accuracy on implicit feedback benchmarks.",
+  "conflict_type": "replication_failure",
+  "evidence_a": "Section 4.2, Figures 4-5, and Table 2: On MovieLens 1M and Pinterest, NeuMF outperforms MF baselines eALS and BPR by 4.5% and 4.9% relative improvement on average (p < 0.01); pretrained NeuMF (64 factors) reaches HR@10 = 0.730 / NDCG@10 = 0.447 on MovieLens and HR@10 = 0.877 / NDCG@10 = 0.552 on Pinterest (0.880 / 0.558 at 16 factors).",
+  "evidence_b": "Sections 3.3-3.4, Figure 2, Table 1, and Section 4.2, Figure 3: Using Paper A's exact splits, evaluation code, and logistic loss, a properly tuned dot-product MF outperforms MLP and non-pretrained NeuMF across all datasets, metrics, and dimensions, and beats non-cherry-picked NeuMF in Table 1 (MovieLens: 0.7294 / 0.4523 vs. 0.7093 / 0.4349; Pinterest: 0.8895 / 0.5794 vs. 0.8777 / 0.5576). Section 3.3.3 (Eq. 7) also shows Paper A's GMF baseline had ineffective L2 regularization, and Section 4.2 shows MLPs struggle to approximate a dot product.",
+  "explanation": "Paper A reports that neural MLP-based collaborative filtering (NeuMF) outperforms matrix factorization baselines, but Paper B cannot reproduce that advantage when repeating the evaluation on the same data and loss with a properly tuned dot-product MF baseline. Paper B attributes the discrepancy to weak baseline tuning, ineffective regularization in GMF, and test-set epoch selection in the original evaluation."
+}

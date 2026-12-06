@@ -1,0 +1,21 @@
+{
+  "pair_id": "karwasra-pair2",
+  "domain": "computer science (natural language processing)",
+  "paper_a": {
+    "title": "Attention is not Explanation",
+    "authors": "Sarthak Jain, Byron C. Wallace",
+    "year": 2019,
+    "doi_or_url": "https://arxiv.org/abs/1902.10186"
+  },
+  "paper_b": {
+    "title": "Attention is not not Explanation",
+    "authors": "Sarah Wiegreffe, Yuval Pinter",
+    "year": 2019,
+    "doi_or_url": "https://arxiv.org/abs/1908.04626"
+  },
+  "conflicting_claim": "Learned attention weights in recurrent neural NLP models provide valid explanations for model predictions.",
+  "conflict_type": "definition_scope_mismatch",
+  "evidence_a": "Section 4.1 (Table 2, Figures 2-5) and Section 4.2 (Figures 6-8): Across BiLSTM classification, QA, and NLI benchmarks, attention weights correlate only weakly with gradient and leave-one-out feature importance (mostly Kendall tau <= 0.45), and per-instance detached adversarial perturbations find very different attention distributions (JSD near 0.69) that leave predictions almost unchanged (TVD < epsilon). Section 6 concludes attention lacks uniqueness/faithfulness as an explanation.",
+  "evidence_b": "Sections 2.1, 3.2-3.4, 4, 5, and 6 (Tables 2-4, Figures 3 and 5): Section 5 ('Defining Explanation') and Section 6 argue Paper A assumes explanation must be unique and faithful ('the explanation'), whereas plausible rationales ('an explanation') do not require exclusivity. Empirically, Table 2 shows uniform attention matches learned attention on AG News (0.960 vs. 0.964) and 20Newsgroups (0.934 vs. 0.942), making those tasks unsuitable tests; Figure 5 shows a parameterized, consistently trained adversary reduces manipulability compared to per-instance detached perturbations; and Table 3 shows Base LSTM attention guides a non-contextual MLP far better than Uniform or Adversarial weights on Diabetes (0.753 vs. 0.404 / 0.503), SST (0.824 vs. 0.812 / 0.592), and IMDb (0.905 vs. 0.863 / 0.700).",
+  "explanation": "The disagreement stems primarily from differing definitions of explanation and experimental scope rather than a direct factual contradiction. Paper A defines explanation strictly as a unique, faithful causal attribution tested via per-instance detached perturbations, whereas Paper B distinguishes plausible from unique faithful explanations, excludes tasks where attention is unnecessary, and shows under a parameterized adversarial setup and guided-MLP diagnostic that trained attention still encodes meaningful token importance."
+}

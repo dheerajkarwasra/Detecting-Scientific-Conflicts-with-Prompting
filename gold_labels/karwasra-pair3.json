@@ -1,0 +1,21 @@
+{
+  "pair_id": "karwasra-pair3",
+  "domain": "computer science (large language models)",
+  "paper_a": {
+    "title": "Emergent Abilities of Large Language Models",
+    "authors": "Jason Wei, Yi Tay, Rishi Bommasani, Colin Raffel, Barret Zoph, Sebastian Borgeaud, Dani Yogatama, Maarten Bosma, Denny Zhou, Donald Metzler, Ed H. Chi, Tatsunori Hashimoto, Oriol Vinyals, Percy Liang, Jeff Dean, William Fedus",
+    "year": 2022,
+    "doi_or_url": "https://arxiv.org/abs/2206.07682"
+  },
+  "paper_b": {
+    "title": "Are Emergent Abilities of Large Language Models a Mirage?",
+    "authors": "Rylan Schaeffer, Brando Miranda, Sanmi Koyejo",
+    "year": 2023,
+    "doi_or_url": "https://arxiv.org/abs/2304.15004"
+  },
+  "conflicting_claim": "Large language models exhibit sharp, unpredictable emergent abilities that suddenly appear only beyond a scale threshold.",
+  "conflict_type": "methodological_disagreement",
+  "evidence_a": "Sections 3-4, Figures 2-3, Table 1, and Section 5.1 (Appendix A, Figures 5-7): Documents dozens of tasks (e.g., 3-digit addition at 13B, 4-5 digit addition at 175B, MMLU at 70B-280B, WiC at 540B, CoT on GSM8K at 68B) where performance stays near random before surging sharply with scale. In Section 5.1, Paper A acknowledges smooth cross-entropy loss improvements but argues evaluation metrics without partial credit are an incomplete explanation because emergence also appears on classification tasks (Figure 2D-H).",
+  "evidence_b": "Sections 2-5, Figures 2-7, and Appendix B (Figure 10): Section 2 models how nonlinear (Exact String Match) or discontinuous (Multiple Choice Grade) metrics warp smooth power-law per-token loss into sharp jumps. Section 3 (Figures 3-4) re-evaluates fixed InstructGPT/GPT-3 outputs on arithmetic tasks, showing emergence disappears under Token Edit Distance and smooths out with larger test sets (higher resolution). Section 4 (Figures 5-6) meta-analyzes all 39 preferred BIG-Bench metrics, finding >92% of claimed emergent abilities occur under just Multiple Choice Grade and Exact String Match, and LaMDA's classification emergence disappears when re-scored with continuous Brier Score. Section 5 induces similar apparent emergence in CIFAR-100 autoencoders and MNIST CNNs purely by changing the metric.",
+  "explanation": "Both papers examine the same LLM scaling benchmarks, but reach opposite conclusions because of evaluation methodology. Paper A evaluates tasks with sharp downstream metrics (exact match, multiple-choice accuracy) and concludes that unpredictable phase-transition-like abilities emerge with scale, whereas Paper B demonstrates mathematically and empirically that those sharp jumps are artifacts of nonlinear/discontinuous metrics and low test-set resolution, disappearing when the same outputs are evaluated with continuous metrics."
+}
