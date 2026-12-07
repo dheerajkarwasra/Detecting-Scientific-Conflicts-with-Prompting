@@ -1,0 +1,5 @@
+{
+  "conflicting_claim": "Large language models display emergent abilities that appear unpredictably and sharply at larger scales.",
+  "conflict_type": "methodological_disagreement",
+  "explanation": "Paper A claims that large language models possess true emergent abilities that are absent in smaller models and cannot be predicted by simple extrapolation. Paper B challenges this conclusion, arguing that these apparent emergent abilities are actually an artifact of the researcher's choice of nonlinear or discontinuous evaluation metrics. The disagreement thus stems from methodological differences in how model performance metrics are selected and analyzed."
+}

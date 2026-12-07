@@ -1,0 +1,5 @@
+{
+  "conflicting_claim": "Neural network-based collaborative filtering with learned similarities via multi-layer perceptrons outperforms traditional matrix factorization with dot products.",
+  "conflict_type": "replication_failure",
+  "explanation": "Paper A proposes Neural Collaborative Filtering (NCF) and claims that replacing the inner product with a multi-layer perceptron yields significant improvements over matrix factorization. Conversely, Paper B revisits these experiments and demonstrates that a properly tuned dot product model substantially outperforms the proposed NCF approach. Paper B thus fails to reproduce the claimed advantage of neural collaborative filtering due to hyperparameter selection and evaluation issues."
+}

@@ -1,13 +1,6 @@
 # Detecting Scientific Conflicts with Prompting
 
-Course project for **Engineering with Generative AI** (Winter Semester 2026/27).  
-This repository tracks the same three conflicting scientific paper pairs across all three course assignments:
-
-| Assignment | Focus | Status |
-|---|---|---|
-| **1. Prompting** | Detect and explain scientific conflicts from abstracts using prompting strategies | In progress (gold labels & inputs ready) |
-| **2. RAG** | Retrieve supporting evidence directly from the full-text PDFs | Planned |
-| **3. Agentic AI** | Use agents to analyze and verify proposed conflicts | Planned |
+Course Assignment for **Engineering with Generative AI** (Winter Semester 2026/27).
 
 ---
 
@@ -16,22 +9,28 @@ This repository tracks the same three conflicting scientific paper pairs across 
 ```text
 .
 ├── README.md
+├── .env.example              # Environment variable template (GEMINI_API_KEY)
 ├── .gitignore
 ├── gold_labels/              # Human-verified reference answers (1 JSON per pair)
 │   ├── karwasra-pair1.json
 │   ├── karwasra-pair2.json
 │   └── karwasra-pair3.json
-├── inputs/                   # Clean Paper A / Paper B abstracts used for prompting
+├── inputs/                   # Identical Paper A / Paper B abstracts used across strategies
 │   ├── karwasra-pair1.json
 │   ├── karwasra-pair2.json
 │   └── karwasra-pair3.json
-└── papers/                   # Open-access full-text PDFs from arXiv (used in Assignment 2)
-    ├── 1708.05031.pdf
-    ├── 2005.09683.pdf
-    ├── 1902.10186.pdf
-    ├── 1908.04626.pdf
-    ├── 2206.07682.pdf
-    └── 2304.15004.pdf
+├── outputs/                  # Model JSON outputs per strategy and pair
+│   ├── zero_shot/
+│   └── structured_few_shot/
+├── papers/                   # Open-access full-text PDFs from arXiv (used in Assignment 2)
+│   ├── 1708.05031.pdf
+│   ├── 2005.09683.pdf
+│   ├── 1902.10186.pdf
+│   ├── 1908.04626.pdf
+│   ├── 2206.07682.pdf
+│   └── 2304.15004.pdf
+└── src/
+    └── run_prompts.py        # Reproducible prompting runner (Python stdlib only)
 ```
 
 ---
@@ -46,19 +45,13 @@ All six papers are openly available as full-text PDFs on arXiv and represent thr
 | `karwasra-pair2` | NLP Interpretability | `definition_scope_mismatch` | Jain & Wallace (2019), [*Attention is not Explanation*](https://arxiv.org/abs/1902.10186) (`papers/1902.10186.pdf`) | Wiegreffe & Pinter (2019), [*Attention is not not Explanation*](https://arxiv.org/abs/1908.04626) (`papers/1908.04626.pdf`) |
 | `karwasra-pair3` | Large Language Models | `methodological_disagreement` | Wei et al. (2022), [*Emergent Abilities of Large Language Models*](https://arxiv.org/abs/2206.07682) (`papers/2206.07682.pdf`) | Schaeffer, Miranda & Koyejo (2023), [*Are Emergent Abilities of Large Language Models a Mirage?*](https://arxiv.org/abs/2304.15004) (`papers/2304.15004.pdf`) |
 
-### Summary of Conflicts
-
-1. **`karwasra-pair1` (`replication_failure`)** — He et al. report that a neural MLP (NeuMF) outperforms standard matrix factorization on MovieLens 1M and Pinterest; Rendle et al. repeat the evaluation on the exact same splits and loss with a properly tuned dot-product baseline and find that simple dot-product MF performs better.
-2. **`karwasra-pair2` (`definition_scope_mismatch`)** — Jain & Wallace define explanation strictly as a unique, faithful attribution tested via post-hoc perturbations and conclude attention fails; Wiegreffe & Pinter distinguish plausible from unique faithful explanations, exclude tasks where attention is unnecessary, and show trained attention weights still carry meaningful signal.
-3. **`karwasra-pair3` (`methodological_disagreement`)** — Wei et al. argue that LLMs exhibit sharp, unpredictable emergent jumps at scale even on classification tasks; Schaeffer et al. show that over 92% of claimed BIG-Bench emergent abilities stem from nonlinear or discontinuous evaluation metrics and disappear under continuous metrics.
-
 ---
 
 ## Conflict Taxonomy
 
 Each pair is labeled with one of the six course categories:
 
-- `contradictory_results` — Opposing findings on the same research question.
+- `contradictory_results` — Opposing findings on the same research question under comparable setups.
 - `methodological_disagreement` — Different methods, metrics, data, or setups drive different conclusions.
 - `replication_failure` — A later study fails to reproduce an earlier reported result.
 - `definition_scope_mismatch` — Disagreement arises from differing definitions, populations, or experimental scope.
@@ -67,32 +60,46 @@ Each pair is labeled with one of the six course categories:
 
 ---
 
-## Data Schemas
+## Prompting Strategies
 
-### Gold Labels (`gold_labels/<pair_id>.json`)
+Both strategies receive the exact same formatted Paper A / Paper B abstracts from `inputs/*.json` and request JSON output (`conflicting_claim`, `conflict_type`, `explanation`) at `temperature=0.0`:
 
-Each reference file follows the assignment schema and cites specific sections, tables, and figures verified against the full PDFs:
-
-```json
-{
-  "pair_id": "karwasra-pair1",
-  "domain": "...",
-  "paper_a": { "title": "...", "authors": "...", "year": 2017, "doi_or_url": "..." },
-  "paper_b": { "title": "...", "authors": "...", "year": 2020, "doi_or_url": "..." },
-  "conflicting_claim": "...",
-  "conflict_type": "replication_failure",
-  "evidence_a": "Section ..., Table ...: ...",
-  "evidence_b": "Section ..., Figure ...: ...",
-  "explanation": "..."
-}
-```
-
-### Prompting Inputs (`inputs/<pair_id>.json`)
-
-Each input file stores the exact titles, authors, years, and verbatim abstracts extracted from the PDFs so that all prompting strategies are evaluated on identical text.
+1. **`zero_shot`** — Direct instruction listing only the six category names (no definitions, no decision rules, no example).
+2. **`structured_few_shot`** — Provides definitions for all six categories, explicit analysis rules (check specific root causes before defaulting to `contradictory_results`), and one worked example from an unrelated domain (clinical vitamin D trials).
 
 ---
 
-## Reproducing Prompting Experiments (Assignment 1 — Next Step)
+## How to Run & Reproduce
 
-Prompting scripts and generated JSON outputs (`src/`, `outputs/`) will be added in the next step, along with exact reproduction commands here.
+No third-party Python packages are required (uses Python 3.10+ standard library only).
+
+1. **Configure your Gemini API key:**
+   ```bash
+   cp .env.example .env
+   # Edit .env and set GEMINI_API_KEY=<your_key>
+   ```
+
+2. **Run both prompting strategies on all three pairs:**
+   ```bash
+   python3 src/run_prompts.py
+   ```
+   Optional flags:
+   ```bash
+   python3 src/run_prompts.py --model gemini-3.5-flash-lite --strategies zero_shot structured_few_shot
+   ```
+
+3. **Inspect generated JSON outputs:**
+   Outputs are written to `outputs/<strategy>/<pair_id>.json` and compared against `gold_labels/<pair_id>.json` in the terminal output.
+
+---
+
+## Results Summary (`gemini-3.5-flash-lite`, `temperature=0.0`)
+
+| Pair | Strategy | Predicted Type | Gold Type | Type Match | Claim Correct | Explanation (1–5) |
+|---|---|---|---|---|---|---|
+| `karwasra-pair1` | `zero_shot` | `contradictory_results` | `replication_failure` | No | Yes | 3 |
+| `karwasra-pair1` | `structured_few_shot` | `replication_failure` | `replication_failure` | **Yes** | Yes | 4 |
+| `karwasra-pair2` | `zero_shot` | `contradictory_results` | `definition_scope_mismatch` | No | Yes | 2 |
+| `karwasra-pair2` | `structured_few_shot` | `methodological_disagreement` | `definition_scope_mismatch` | No | Yes | 3 |
+| `karwasra-pair3` | `zero_shot` | `contradictory_results` | `methodological_disagreement` | No | Yes | 4 |
+| `karwasra-pair3` | `structured_few_shot` | `methodological_disagreement` | `methodological_disagreement` | **Yes** | Yes | 4 |
